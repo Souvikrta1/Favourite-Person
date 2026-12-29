@@ -1,741 +1,180 @@
-/* =========================================================
-   PHOTO PUZZLE IMAGE
-========================================================= */
+// ---------- Scene Navigation ----------
+let currentScene = 1;
+function goToScene(num) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  const next = document.getElementById(`scene-${num}`);
+  if (next) next.classList.add('active');
+  currentScene = num;
 
-
-/*
-    ========================================================
-    CHANGE YOUR PUZZLE PHOTO HERE
-    ========================================================
-
-    Put your photo inside:
-
-    images/puzzle.jpg
-
-    Then leave this line as it is.
-
-    OR change it to another filename:
-
-    images/her-photo.jpg
-
-    Supported formats:
-
-    JPG
-    JPEG
-    PNG
-    WEBP
-*/
-
-const puzzleImage =
-    "images/puzzle.jpg";
-
-
-
-/* =========================================================
-   SCREEN NAVIGATION
-========================================================= */
-
-const screens =
-    document.querySelectorAll(".screen");
-
-
-function goTo(screenID) {
-
-    screens.forEach(function(screen) {
-
-        screen.classList.remove("active");
-
-    });
-
-
-    const nextScreen =
-        document.getElementById(screenID);
-
-
-    nextScreen.classList.add("active");
-
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
-
-    /*
-        If puzzle screen is opened,
-        make sure puzzle exists.
-    */
-
-    if (screenID === "puzzle") {
-
-        createPuzzle();
-
-    }
-
+  if (num === 5) spawnConfettiBurst(window.innerWidth / 2, window.innerHeight / 2);
+  if (num === 6) spawnConfettiBurst(window.innerWidth * 0.65, window.innerHeight * 0.4);
+  if (num === 8) startFinaleSequence();
 }
 
-
-
-/* =========================================================
-   MUSEUM DOOR
-========================================================= */
-
-let knocks = 0;
-
-
-function knockDoor() {
-
-    knocks++;
-
-
-    const door =
-        document.getElementById(
-            "doorButton"
-        );
-
-
-    const message =
-        document.getElementById(
-            "knockText"
-        );
-
-
-    /*
-        Door knocking animation
-    */
-
-    door.animate(
-
-        [
-
-            {
-                transform: "scale(1)"
-            },
-
-            {
-                transform: "scale(.96)"
-            },
-
-            {
-                transform: "scale(1)"
-            }
-
-        ],
-
-        {
-
-            duration: 180
-
-        }
-
-    );
-
-
-    if (knocks === 1) {
-
-        message.textContent =
-            "Knock 1… ✨";
-
-    }
-
-
-    else if (knocks === 2) {
-
-        message.textContent =
-            "Knock 2… one more 💗";
-
-    }
-
-
-    else {
-
-        message.textContent =
-            "The museum is opening… 🥹";
-
-
-        setTimeout(function() {
-
-            goTo("gallery");
-
-        }, 700);
-
-    }
-
+// ---------- Background Mini Lanterns ----------
+const miniContainer = document.getElementById('mini-lanterns');
+for (let i = 0; i < 18; i++) {
+  const l = document.createElement('div');
+  l.className = 'mini-lantern';
+  l.style.left = Math.random() * 100 + 'vw';
+  l.style.animationDuration = (10 + Math.random() * 12) + 's';
+  l.style.animationDelay = (Math.random() * 12) + 's';
+  const scale = 0.55 + Math.random() * 0.7;
+  l.style.transform = `scale(${scale})`;
+  miniContainer.appendChild(l);
 }
 
+// ---------- Scene 2: Lantern Click ----------
+function releaseLantern() {
+  const lantern = document.getElementById('main-lantern');
+  lantern.classList.add('fly-away');
+  setTimeout(() => goToScene(3), 1500);
+}
 
+// ---------- Scene 4: Rockets / Wishes ----------
+let launchedCount = 0;
+function launchRocket(el, message) {
+  if (el.classList.contains('launched')) return;
+  el.classList.add('launched');
+  document.getElementById('wish-text').textContent = message;
+  spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.3, true);
+  launchedCount++;
+  if (launchedCount >= 3) {
+    setTimeout(() => {
+      document.getElementById('wishes-next-btn').style.display = 'inline-block';
+    }, 700);
+  }
+}
 
-/* =========================================================
-   PHOTO PUZZLE
-========================================================= */
-
-
-/*
-    3 x 3 puzzle:
-
-       0 | 1 | 2
-      ---+---+---
-       3 | 4 | 5
-      ---+---+---
-       6 | 7 | 8
-
-
-    Each number represents a section
-    of the original photo.
-*/
-
-
-let puzzleOrder = [
-
-    0, 1, 2,
-
-    3, 4, 5,
-
-    6, 7, 8
-
+// ---------- Scene 5: Promises ----------
+const promises = [
+  'Choosing you, every day',
+  'Holding your hand, always',
+  'Cheering loudest for you'
 ];
-
-
-let selectedPiece = null;
-
-
-const puzzleBoard =
-    document.getElementById(
-        "puzzleBoard"
-    );
-
-
-
-/* =========================================================
-   SHUFFLE PUZZLE
-========================================================= */
-
-function shufflePuzzle() {
-
-    /*
-        Start with the correct order.
-    */
-
-    puzzleOrder = [
-
-        0, 1, 2,
-
-        3, 4, 5,
-
-        6, 7, 8
-
-    ];
-
-
-    /*
-        Randomly swap pieces.
-
-        Because our puzzle uses
-        piece swapping rather than
-        sliding, every shuffled
-        arrangement can be solved.
-    */
-
-    for (
-        let i = puzzleOrder.length - 1;
-        i > 0;
-        i--
-    ) {
-
-        const randomIndex =
-            Math.floor(
-                Math.random() * (i + 1)
-            );
-
-
-        [
-            puzzleOrder[i],
-            puzzleOrder[randomIndex]
-
-        ] = [
-
-            puzzleOrder[randomIndex],
-            puzzleOrder[i]
-
-        ];
-
-    }
-
-
-    /*
-        Make sure it isn't
-        accidentally already solved.
-    */
-
-    if (isPuzzleSolved()) {
-
-        shufflePuzzle();
-
-    }
-
+let pIndex = 0;
+function nextPromise() {
+  pIndex = (pIndex + 1) % promises.length;
+  document.getElementById('promise-text').textContent = promises[pIndex];
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === pIndex));
+  spawnConfettiBurst(window.innerWidth / 2, window.innerHeight / 2);
+  if (pIndex === promises.length - 1) {
+    document.getElementById('promise-next-btn').style.display = 'inline-block';
+  }
 }
 
+// ---------- Scene 7: Polaroid Stack (Reads directly from HTML) ----------
+let activeCard = 0;
+const polaroidCards = document.querySelectorAll('#polaroid-stage .polaroid');
 
-
-/* =========================================================
-   CREATE PUZZLE
-========================================================= */
-
-function createPuzzle() {
-
-    if (!puzzleBoard) {
-
-        return;
-
-    }
-
-
-    /*
-        Create the initial
-        shuffled puzzle only once.
-    */
-
-    if (!puzzleBoard.dataset.started) {
-
-        shufflePuzzle();
-
-        puzzleBoard.dataset.started =
-            "true";
-
-    }
-
-
-    puzzleBoard.innerHTML = "";
-
-
-    puzzleOrder.forEach(
-
-        function(piece, position) {
-
-
-            const tile =
-                document.createElement(
-                    "button"
-                );
-
-
-            tile.className =
-                "tile";
-
-
-            tile.setAttribute(
-                "type",
-                "button"
-            );
-
-
-            /*
-                Which column is
-                this image piece?
-            */
-
-            const column =
-                piece % 3;
-
-
-            /*
-                Which row is
-                this image piece?
-            */
-
-            const row =
-                Math.floor(
-                    piece / 3
-                );
-
-
-            /*
-                Put the actual
-                puzzle photo on
-                every piece.
-            */
-
-            tile.style.backgroundImage =
-                `url("${puzzleImage}")`;
-
-
-            /*
-                Move the image
-                behind the tile.
-
-                This creates the
-                individual photo piece.
-            */
-
-            const puzzleSize =
-                window.innerWidth <= 380
-                    ? 280
-                    : 330;
-
-
-            tile.style.backgroundSize =
-                `${puzzleSize}px ${puzzleSize}px`;
-
-
-            tile.style.backgroundPosition =
-
-                `${-(column * puzzleSize / 3)}px ` +
-
-                `${-(row * puzzleSize / 3)}px`;
-
-
-            /*
-                Click the tile.
-            */
-
-            tile.addEventListener(
-                "click",
-                function() {
-
-                    selectPuzzlePiece(
-                        position,
-                        tile
-                    );
-
-                }
-            );
-
-
-            puzzleBoard.appendChild(
-                tile
-            );
-
-        }
-
-    );
-
+function updatePolaroidStack() {
+  const total = polaroidCards.length;
+  polaroidCards.forEach((card, idx) => {
+    const offset = (idx - activeCard + total) % total;
+    const rot = offset === 0 ? -2 : offset === 1 ? 7 : -9;
+    const transX = offset === 0 ? 0 : offset === 1 ? 22 : -22;
+    const scale = offset === 0 ? 1 : 0.88;
+    card.style.zIndex = total - offset;
+    card.style.transform = `translateX(${transX}px) rotate(${rot}deg) scale(${scale})`;
+    card.style.opacity = offset === 0 ? 1 : 0.72;
+  });
 }
 
-
-
-/* =========================================================
-   SELECT PUZZLE PIECE
-========================================================= */
-
-function selectPuzzlePiece(
-    position,
-    tile
-) {
-
-
-    /*
-        First tile selected.
-    */
-
-    if (
-        selectedPiece === null
-    ) {
-
-        selectedPiece =
-            position;
-
-
-        tile.classList.add(
-            "selected"
-        );
-
-
-        return;
-
-    }
-
-
-
-    /*
-        User selected
-        the same tile again.
-    */
-
-    if (
-        selectedPiece === position
-    ) {
-
-        selectedPiece = null;
-
-
-        tile.classList.remove(
-            "selected"
-        );
-
-
-        return;
-
-    }
-
-
-
-    /*
-        Swap the two pieces.
-    */
-
-    const temporary =
-        puzzleOrder[selectedPiece];
-
-
-    puzzleOrder[selectedPiece] =
-        puzzleOrder[position];
-
-
-    puzzleOrder[position] =
-        temporary;
-
-
-    /*
-        Reset selection.
-    */
-
-    selectedPiece = null;
-
-
-    /*
-        Redraw the puzzle.
-    */
-
-    createPuzzle();
-
-
-    /*
-        Check if solved.
-    */
-
-    checkPuzzle();
-
+function cyclePolaroid() {
+  activeCard = (activeCard + 1) % polaroidCards.length;
+  updatePolaroidStack();
 }
 
+updatePolaroidStack();
 
-
-/* =========================================================
-   CHECK PUZZLE
-========================================================= */
-
-function isPuzzleSolved() {
-
-    return puzzleOrder.every(
-
-        function(value, index) {
-
-            return value === index;
-
-        }
-
-    );
-
+// ---------- Scene 8: Finale Sequence ----------
+function startFinaleSequence() {
+  ['f-1', 'f-2', 'f-3', 'f-4', 'f-5'].forEach((id, i) => {
+    setTimeout(() => document.getElementById(id).classList.add('show'), i * 650);
+  });
+  setTimeout(() => {
+    document.getElementById('f-big').style.opacity = '1';
+    spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.35, true);
+  }, 3600);
+  setTimeout(() => {
+    document.getElementById('f-sub').style.opacity = '1';
+    spawnConfettiBurst(window.innerWidth * 0.3, window.innerHeight * 0.45, true);
+    spawnConfettiBurst(window.innerWidth * 0.7, window.innerHeight * 0.45, true);
+  }, 4500);
 }
 
+// ---------- Starfield + Sparkles/Confetti Canvas ----------
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let width, height;
+const stars = [];
+const particles = [];
 
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
 
-function checkPuzzle() {
-
-    if (
-        !isPuzzleSolved()
-    ) {
-
-        return;
-
-    }
-
-
-    /*
-        Puzzle completed.
-    */
-
-    const message =
-        document.getElementById(
-            "puzzleMessage"
-        );
-
-
-    message.textContent =
-        "Perfect! Memory restored. 🥹";
-
-
-    /*
-        Show next button.
-    */
-
-    const nextButton =
-        document.getElementById(
-            "puzzleNext"
-        );
-
-
-    nextButton.classList.remove(
-        "hidden"
-    );
-
-
-    /*
-        Celebration animation.
-    */
-
-    puzzleBoard.animate(
-
-        [
-
-            {
-                transform: "scale(1)"
-            },
-
-            {
-                transform: "scale(1.04)"
-            },
-
-            {
-                transform: "scale(1)"
-            }
-
-        ],
-
-        {
-
-            duration: 500
-
-        }
-
-    );
-
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.8 + 0.3,
+    alpha: Math.random(),
+    speed: 0.008 + Math.random() * 0.02
+  });
 }
 
-
-
-/* =========================================================
-   RESET PUZZLE
-========================================================= */
-
-function resetPuzzle() {
-
-    puzzleBoard.dataset.started =
-        "false";
-
-
-    selectedPiece = null;
-
-
-    shufflePuzzle();
-
-
-    createPuzzle();
-
-
-    document.getElementById(
-        "puzzleMessage"
-    ).textContent =
-        "Restore the photo.";
-
-
-    document.getElementById(
-        "puzzleNext"
-    ).classList.add(
-        "hidden"
-    );
-
-}
-
-
-
-/* =========================================================
-   PROMISE
-========================================================= */
-
-function sealPromise() {
-
-
-    const checkboxes =
-        document.querySelectorAll(
-            ".promise-list input"
-        );
-
-
-    const signature =
-        document.getElementById(
-            "signatureInput"
-        ).value.trim();
-
-
-    /*
-        Check whether
-        all promises are selected.
-    */
-
-    const allChecked =
-        [...checkboxes].every(
-
-            function(checkbox) {
-
-                return checkbox.checked;
-
-            }
-
-        );
-
-
-    if (!allChecked) {
-
-        document.querySelector(
-            "#promise .section-label"
-        ).textContent =
-            "CHECK EVERY PROMISE FIRST 💗";
-
-
-        return;
-
-    }
-
-
-    /*
-        Show final message.
-    */
-
-    const finalMessage =
-        document.getElementById(
-            "finalMessage"
-        );
-
-
-    finalMessage.classList.remove(
-        "hidden"
-    );
-
-
-    /*
-        Add signature if provided.
-    */
-
-    if (
-        signature !== ""
-    ) {
-
-        finalMessage.querySelector(
-            "h3"
-        ).textContent =
-
-            `Promise sealed, ${signature}. 🥹`;
-
-    }
-
-
-    finalMessage.scrollIntoView({
-
-        behavior: "smooth",
-
-        block: "center"
-
+function spawnConfettiBurst(x, y, golden = false) {
+  const colors = golden
+    ? ['#ffe88a', '#f5d061', '#ffffff', '#ff9f43']
+    : ['#f5d061', '#ff7b9c', '#ffffff', '#a29bfe', '#55efc4'];
+  for (let i = 0; i < 45; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 6;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.5,
+      size: 3 + Math.random() * 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1
     });
-
+  }
 }
 
+function animate() {
+  ctx.clearRect(0, 0, width, height);
 
+  // Stars
+  stars.forEach(s => {
+    s.alpha += s.speed;
+    const op = (Math.sin(s.alpha) + 1) / 2;
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.2 + op * 0.75})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
 
-/* =========================================================
-   INITIALIZE PUZZLE
-========================================================= */
+  // Confetti & Sparkles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.12;
+    p.life -= 0.018;
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    ctx.globalAlpha = 1;
+  }
 
-createPuzzle();
+  requestAnimationFrame(animate);
+}
+animate();
