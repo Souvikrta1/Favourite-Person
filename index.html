@@ -1,695 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>A Little Surprise 💗</title>
-
-
-    <!-- GOOGLE FONT -->
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- CSS -->
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Sneha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-
-
 <body>
 
+  <!-- Background Starfield & Fireworks Canvas -->
+  <canvas id="bg-canvas"></canvas>
 
-<div class="app">
+  <!-- Background Floating Mini Lanterns -->
+  <div class="floating-lanterns" id="mini-lanterns"></div>
 
+  <div class="app-container">
 
-    <!-- =====================================================
-         SCREEN 1
-         INTRO
-    ====================================================== -->
-
-    <section
-        class="screen active"
-        id="intro"
-    >
-
-
-        <!-- DECORATIONS -->
-
-        <div class="floating-heart heart-one">
-            ♥
-        </div>
-
-        <div class="floating-heart heart-two">
-            ♡
-        </div>
-
-        <div class="sparkle sparkle-one">
-            ✦
-        </div>
-
-        <div class="sparkle sparkle-two">
-            ✧
-        </div>
-
-
-
-        <div class="hero">
-
-
-            <p class="eyebrow">
-                A LITTLE SURPRISE
-            </p>
-
-
-            <h1>
-
-                Surprising
-                <br>
-
-                <span>her</span> with
-                <br>
-
-                <strong>THIS</strong>
-
-            </h1>
-
-
-            <p class="subtitle">
-
-                Can't wait for her reaction! 🥹
-
-            </p>
-
-
-
-            <!-- =================================================
-                 MAIN PHOTO
-
-                 CHANGE PHOTO HERE:
-
-                 images/main.jpg
-
-                 Example:
-
-                 images/her.jpg
-            ================================================== -->
-
-            <div class="main-photo">
-
-                <img
-                    src="images/main.jpg"
-                    alt="Main Photo"
-                >
-
-            </div>
-
-
-
-            <div class="little-note">
-
-                Because
-                <br>
-
-                <b>
-                    she deserves
-                    <br>
-                    the best!
-                </b>
-
-            </div>
-
-
-        </div>
-
-
-
-        <button
-            class="main-button"
-            onclick="goTo('door')"
-        >
-
-            Let's begin 💗
-
-        </button>
-
-
+    <!-- SCENE 1: Happy New Year -->
+    <section class="scene active" id="scene-1">
+      <div class="eyebrow">FROM FAV PERSON</div>
+      <h1 class="s1-title">Happy New Year,</h1>
+      <div class="s1-name serif-gold">Sneha</div>
+      <p class="s1-sub">I wanted to be the first to wish you this year, because my 2027 starts with you.</p>
+      <button class="gold-btn" onclick="goToScene(2)">Open Your Surprise ✨</button>
     </section>
 
-
-
-    <!-- =====================================================
-         SCREEN 2
-         MUSEUM DOOR
-    ====================================================== -->
-
-    <section
-        class="screen"
-        id="door"
-    >
-
-
-        <div class="progress">
-
-            01 / 05
-
+    <!-- SCENE 2: Floating Sky Lantern -->
+    <section class="scene" id="scene-2">
+      <h2 style="font-size: 1.7rem; font-weight: 600;">I wrote you something.</h2>
+      <div class="lantern-wrapper" id="main-lantern" onclick="releaseLantern()">
+        <div class="big-lantern">
+          <div class="lantern-heart">♥</div>
         </div>
-
-
-        <p class="section-label">
-
-            CLOSED TO EVERYONE, EXCEPT YOU
-
-        </p>
-
-
-        <h2>
-
-            Ishan built a little
-            <br>
-
-            <span>museum.</span>
-
-        </h2>
-
-
-        <p class="instruction">
-
-            Knock three times to enter ✨
-
-        </p>
-
-
-
-        <button
-            class="museum-door"
-            id="doorButton"
-            onclick="knockDoor()"
-        >
-
-
-            <div class="door-title">
-
-                THE MUSEUM
-
-                <br>
-
-                OF
-
-                <br>
-
-                OUR MOMENTS
-
-            </div>
-
-
-            <div class="door-knob"></div>
-
-
-            <div class="door-heart">
-
-                ♡
-
-            </div>
-
-
-        </button>
-
-
-
-        <p
-            id="knockText"
-            class="small-message"
-        >
-
-            Tap the door 3 times
-
-        </p>
-
-
+      </div>
+      <p style="font-size: 0.9rem; color: rgba(255,255,255,0.75);">Tap the lantern &amp; watch where it goes...</p>
     </section>
 
-
-
-    <!-- =====================================================
-         SCREEN 3
-         PHOTO GALLERY
-    ====================================================== -->
-
-    <section
-        class="screen"
-        id="gallery"
-    >
-
-
-        <div class="progress">
-
-            02 / 05
-
-        </div>
-
-
-        <p class="section-label">
-
-            ROOM 1 • THE GALLERY
-
-        </p>
-
-
-        <h2>
-
-            our
-            <span>photos</span>
-
-        </h2>
-
-
-        <p class="instruction">
-
-            A few moments worth keeping forever. 📸
-
-        </p>
-
-
-
-        <div class="photo-grid">
-
-
-            <!-- PHOTO 1 -->
-
-            <div class="photo-frame">
-
-                <img
-                    src="images/photo1.jpg"
-                    alt="Memory 1"
-                >
-
-            </div>
-
-
-
-            <!-- PHOTO 2 -->
-
-            <div class="photo-frame">
-
-                <img
-                    src="images/photo2.jpg"
-                    alt="Memory 2"
-                >
-
-            </div>
-
-
-
-            <!-- PHOTO 3 -->
-
-            <div class="photo-frame">
-
-                <img
-                    src="images/photo3.jpg"
-                    alt="Memory 3"
-                >
-
-            </div>
-
-
-
-            <!-- PHOTO 4 -->
-
-            <div class="photo-frame">
-
-                <img
-                    src="images/photo4.jpg"
-                    alt="Memory 4"
-                >
-
-            </div>
-
-
-        </div>
-
-
-
-        <button
-            class="main-button"
-            onclick="goTo('puzzle')"
-        >
-
-            Next memory →
-
-        </button>
-
-
+    <!-- SCENE 3: Personal Note -->
+    <section class="scene" id="scene-3">
+      <div class="note-box">
+        <h2>A note for you</h2>
+        <p>Sneha, thank you for making 2026 so happy.</p>
+        <p>Loving you is my favourite thing in the world.</p>
+        <p>In 2027 I just want more of us: same love, and me right next to you.</p>
+        <div class="note-sign serif-gold">— fav person</div>
+        <div class="note-ps">P.S. I sent three more wishes up with it, just for you.</div>
+      </div>
+      <button class="gold-btn" onclick="goToScene(4)">Read my wishes →</button>
     </section>
 
-
-
-    <!-- =====================================================
-         SCREEN 4
-         PHOTO PUZZLE
-    ====================================================== -->
-
-    <section
-        class="screen"
-        id="puzzle"
-    >
-
-
-        <div class="progress">
-
-            03 / 05
-
+    <!-- SCENE 4: 3 Clickable Fireworks Wishes -->
+    <section class="scene" id="scene-4">
+      <div class="wish-display" id="wish-text">Tap each rocket to light your wishes</div>
+      <div class="rockets-row">
+        <div class="rocket" onclick="launchRocket(this, 'Blessed with peace and love')">
+          <div class="rocket-cone"></div>
+          <div class="rocket-body"></div>
+          <div class="rocket-stick"></div>
         </div>
-
-
-        <p class="section-label">
-
-            ROOM 2 • THE RESTORATION DESK
-
-        </p>
-
-
-        <h2>
-
-            Put this
-            <span>photo</span>
-            together.
-
-        </h2>
-
-
-        <p class="instruction">
-
-            Tap two pieces to swap them. 💕
-
-        </p>
-
-
-
-        <!-- =================================================
-             PUZZLE BOARD
-
-             THE PHOTO IS DEFINED IN script.js
-
-             const puzzleImage =
-             "images/puzzle.jpg";
-
-        ================================================== -->
-
-        <div
-            class="puzzle"
-            id="puzzleBoard"
-        ></div>
-
-
-
-        <p
-            id="puzzleMessage"
-            class="small-message"
-        >
-
-            Restore the photo.
-
-        </p>
-
-
-
-        <button
-            id="puzzleNext"
-            class="main-button hidden"
-            onclick="goTo('letter')"
-        >
-
-            Photo restored →
-
-        </button>
-
-
+        <div class="rocket" onclick="launchRocket(this, 'Success in all you do')">
+          <div class="rocket-cone" style="border-bottom-color:#f5d061;"></div>
+          <div class="rocket-body"></div>
+          <div class="rocket-stick"></div>
+        </div>
+        <div class="rocket" onclick="launchRocket(this, 'Joy in every little thing you do')">
+          <div class="rocket-cone"></div>
+          <div class="rocket-body"></div>
+          <div class="rocket-stick"></div>
+        </div>
+      </div>
+      <button class="gold-btn" id="wishes-next-btn" style="display:none;" onclick="goToScene(5)">My promises to you →</button>
     </section>
 
-
-
-    <!-- =====================================================
-         SCREEN 5
-         LETTER
-    ====================================================== -->
-
-    <section
-        class="screen"
-        id="letter"
-    >
-
-
-        <div class="progress">
-
-            04 / 05
-
-        </div>
-
-
-        <p class="section-label">
-
-            ROOM 3 • THE READING ROOM
-
-        </p>
-
-
-        <h2>
-
-            Souvik wrote
-            <span>you</span>
-            this.
-
-        </h2>
-
-
-
-        <div class="letter-card">
-
-
-            <p>
-
-                I don't say it enough, but having you
-                in my life is one of my greatest
-                blessings.
-
-            </p>
-
-
-            <p class="signature">
-
-                — Souvik
-
-            </p>
-
-
-        </div>
-
-
-
-        <button
-            class="main-button"
-            onclick="goTo('promise')"
-        >
-
-            One last room →
-
-        </button>
-
-
+    <!-- SCENE 5: Promises Card -->
+    <section class="scene" id="scene-5">
+      <h2 style="font-size: 2rem;">What I promise you<br><span class="serif-gold">in 2027</span></h2>
+      <div class="promise-card" onclick="nextPromise()">
+        <div class="promise-heart">♥</div>
+        <div class="promise-text" id="promise-text">Choosing you, every day</div>
+      </div>
+      <div class="promise-dots">
+        <div class="dot active" id="p-dot-0"></div>
+        <div class="dot" id="p-dot-1"></div>
+        <div class="dot" id="p-dot-2"></div>
+      </div>
+      <p style="font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 8px;">Tap the card to see all promises</p>
+      <button class="gold-btn" id="promise-next-btn" style="display:none;" onclick="goToScene(6)">Raise a toast →</button>
     </section>
 
-
-
-    <!-- =====================================================
-         SCREEN 6
-         PROMISE
-    ====================================================== -->
-
-    <section
-        class="screen"
-        id="promise"
-    >
-
-
-        <div class="progress">
-
-            05 / 05
-
+    <!-- SCENE 6: Champagne Toast -->
+    <section class="scene" id="scene-6">
+      <div class="toast-layout">
+        <div class="toast-text">
+          <h2>My first toast of 2027<br><span class="serif-gold">is to you, Sneha.</span></h2>
+          <p>And to every dream I have for us in 2027.</p>
+          <button class="gold-btn" onclick="goToScene(7)">What I'm manifesting →</button>
         </div>
-
-
-        <p class="section-label">
-
-            ROOM 4 • THE PROMISES
-
-        </p>
-
-
-        <h2>
-
-            Tick each promise,
-            <br>
-
-            then
-            <span>sign.</span>
-
-        </h2>
-
-
-
-        <div class="promise-list">
-
-
-            <label>
-
-                <input type="checkbox">
-
-                I'll be there for you when things
-                get difficult.
-
-            </label>
-
-
-            <label>
-
-                <input type="checkbox">
-
-                I won't stop making you smile.
-
-            </label>
-
-
-            <label>
-
-                <input type="checkbox">
-
-                I'll keep every memory safe.
-
-            </label>
-
-
-            <label>
-
-                <input type="checkbox">
-
-                I'll never forget our little moments.
-
-            </label>
-
-
-            <label>
-
-                <input type="checkbox">
-
-                I'll always wish the best for you.
-
-            </label>
-
-
+        <div class="glasses">
+          <div class="glass left">
+            <div class="glass-cup"><div class="champagne-fill"></div></div>
+            <div class="glass-stem"></div>
+            <div class="glass-base"></div>
+          </div>
+          <div class="glass right">
+            <div class="glass-cup"><div class="champagne-fill"></div></div>
+            <div class="glass-stem"></div>
+            <div class="glass-base"></div>
+          </div>
         </div>
-
-
-
-        <div class="signature-box">
-
-
-            <label>
-
-                Your signature
-
-            </label>
-
-
-            <input
-                type="text"
-                id="signatureInput"
-                placeholder="Type your name..."
-            >
-
-
-        </div>
-
-
-
-        <button
-            class="main-button"
-            onclick="sealPromise()"
-        >
-
-            Seal the promise 💗
-
-        </button>
-
-
-
-        <div
-            class="final-message hidden"
-            id="finalMessage"
-        >
-
-
-            <div class="stamp">
-
-                RENEWED
-
-            </div>
-
-
-            <h3>
-
-                Promise sealed. 🥹
-
-            </h3>
-
-
-            <p>
-
-                Some memories deserve their
-                own little museum.
-
-            </p>
-
-
-            <button
-                class="secondary-button"
-                onclick="location.reload()"
-            >
-
-                Replay ↻
-
-            </button>
-
-
-        </div>
-
-
+      </div>
     </section>
 
+    <!-- SCENE 7: Polaroid Photo Stack (UPDATE YOUR PHOTOS HERE) -->
+    <section class="scene" id="scene-7">
+      <div class="eyebrow">WHAT I'M MANIFESTING</div>
+      <h2 style="font-size: 2rem;">More of these, <span class="serif-gold">in 2027</span></h2>
 
-</div>
+      <div class="polaroid-stage" id="polaroid-stage">
+        <!-- Photo 1: Replace photo1.jpg with your image path -->
+        <div class="polaroid" onclick="cyclePolaroid()">
+          <div class="polaroid-img-box">
+            <img src="images\photo1.jpg" alt="Sneha Memory 1" />
+          </div>
+          <div class="polaroid-caption">Memory #1 — My favourite person</div>
+        </div>
 
+        <!-- Photo 2: Replace photo2.jpg with your image path -->
+        <div class="polaroid" onclick="cyclePolaroid()">
+          <div class="polaroid-img-box">
+            <img src="images\photo2.jpg" alt="Sneha Memory 2" />
+          </div>
+          <div class="polaroid-caption">Memory #2 — Your favourite smile</div>
+        </div>
 
+        <!-- Photo 3: Replace photo3.jpg with your image path -->
+        <div class="polaroid" onclick="cyclePolaroid()">
+          <div class="polaroid-img-box">
+            <img src="images/photo3.jpg" alt="Sneha Memory 3" />
+          </div>
+          <div class="polaroid-caption">Memory #3 — More trips together</div>
+        </div>
+      </div>
 
-<!-- JAVASCRIPT -->
+      <div class="gallery-actions">
+        <button class="outline-btn" onclick="cyclePolaroid()">Next Memory</button>
+      </div>
+      <button class="gold-btn" onclick="goToScene(8)">One last thing →</button>
+    </section>
 
-<script src="script.js"></script>
+    <!-- SCENE 8: Finale -->
+    <section class="scene" id="scene-8">
+      <div class="finale-lines">
+        <p id="f-1">Every wish,</p>
+        <p id="f-2">every promise,</p>
+        <p id="f-3">every dream,</p>
+        <p id="f-4">every moment...</p>
+        <p id="f-5" style="font-size: 1rem; color: rgba(255,255,255,0.75); margin-top: 12px;">...and they all lead back to you.</p>
+      </div>
+      <div class="finale-big" id="f-big" style="opacity:0; transition: opacity 1s ease;">
+        You are my 2027.<br>
+        <span class="serif-gold">You are my everything.</span>
+      </div>
+      <p class="finale-sub" id="f-sub" style="opacity:0; transition: opacity 1s ease;">
+        Walking into 2027 by your side is the best thing on my list.<br>
+        <span class="serif-gold" style="font-size:1.25rem; display:inline-block; margin-top:10px;">— fav person</span>
+      </p>
+      <button class="outline-btn" style="margin-top: 26px;" onclick="location.reload()">Replay from start</button>
+    </section>
 
+  </div>
 
+  <script src="script.js"></script>
 </body>
-
 </html>
